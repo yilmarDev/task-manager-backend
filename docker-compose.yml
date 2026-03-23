@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:18-alpine
-    container_name: taskmanager_db
+    container_name: taskmanager_database
     environment:
       POSTGRES_USER: ${DB_USER:-taskuser}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-taskpass}
@@ -22,7 +22,7 @@ services:
 
   backend:
     build: .
-    container_name: taskmanager_backend
+    container_name: taskmanager_fastapi
     ports:
       - "8000:8000"
     environment:
@@ -37,19 +37,6 @@ services:
       - ./src:/app/src
       - ./tests:/app/tests
     command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
-
-  frontend:
-    build: ./frontend
-    container_name: taskmanager_frontend
-    ports:
-      - "5173:5173"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    depends_on:
-      - backend
-    environment:
-      - VITE_API_BASE_URL=http://localhost:8000/api
 
 volumes:
   postgres_data:
