@@ -1,6 +1,67 @@
-htmlcov
-node_modules
-.venv
-.pytest_cache
-.vscode
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# -------------------------
+# UV / Packaging
+# -------------------------
+*.egg-info/
+dist/
+build/
+
+# -------------------------
+# Logs
+# -------------------------
+*.log
+logs/
+
+# -------------------------
+# Archivos de entorno
+# -------------------------
+.env
+.env.*
+!.env.example
+
+# -------------------------
+# Git
+# -------------------------
 .git
+.gitignore
+
+# -------------------------
+# Docker
+# -------------------------
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# -------------------------
+# Tests / coverage
+# -------------------------
+.coverage
+htmlcov/
+.pytest_cache/
+
+# -------------------------
+# IDEs / OS
+# -------------------------
+.vscode/
+.idea/
+.DS_Store
+
+# -------------------------
+# Archivos temporales
+# -------------------------
+tmp/
+temp/
+*.swp

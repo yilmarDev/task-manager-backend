@@ -1,7 +1,7 @@
 [project]
 name = "task-manager-api"
 version = "0.1.0"
-description = "Task Manager API - Take-home assignment"
+description = "Task Manager API built with FastAPI"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.110.0",
@@ -15,6 +15,7 @@ dependencies = [
     "bcrypt>=4.0.0,<4.1.0",
     "pyjwt>=2.11.0",
     "python-multipart>=0.0.22",
+    "gunicorn>=25.1.0",
 ]
 
 [project.optional-dependencies]
